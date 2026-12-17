@@ -1,5 +1,3 @@
-import LeanAllPapers.StealthWizard
-import LeanAllPapers.StealthFull
 import LeanAllPapers.StructuralBalance
 import LeanAllPapers.StructuralBalanceExt
 import LeanAllPapers.Philosophy

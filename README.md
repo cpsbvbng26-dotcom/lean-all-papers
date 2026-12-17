@@ -17,17 +17,6 @@ lake build
 
 Modules:
 
-- `LeanAllPapers.StealthWizard` — sign algebra, Law 1/Law 6 core,
-  non-necessity and indistinguishability countermodels, accumulation
-  monotonicity, magic/wizard-act implication, interface classification,
-  Platonic-solid arithmetic, Burnside arithmetic, immunity abstraction.
-- `LeanAllPapers.StealthFull` — the full multi-sorted first-order-style
-  reading of Definition 6 and Laws 1–10 from Book II of the principles,
-  the consistency model M₀, independence models M₁–M₁₀ (each falsifying
-  exactly its own law while satisfying D6 and the other nine), and the
-  observational-indistinguishability models M₀′ and M₀⁻.  The concrete
-  family uses a dormant second person/element in M₀; variants activate
-  them where the independence table adds a person or element.
 - `LeanAllPapers.StructuralBalance` — the general structural balance
   theorem for arbitrary signed graphs (possibly disconnected, infinite,
   or empty; self-loops allowed): all closed walks have positive sign
@@ -37,8 +26,7 @@ Modules:
 - `LeanAllPapers.Philosophy` — Nobility/Celibate Individual,
   Fragmentarian Spiritual Individualism, Imperial Selfhood,
   Machine-mediated Rediscovery, Celibacy/Attachment, Public Boys' Schools,
-  Naming as Self-Experiment, Justice and Algorithms, the wizard legend,
-  and Tenki Kenri-ryu provenance/creative-school distinction.
+  Naming as Self-Experiment, and Justice and Algorithms.
 - `LeanAllPapers.SocialModels` — Trinity-Infinity contraction core,
   legal-risk domain discipline, Sophaxis overlay rule, Naval Gazette
   provenance distinction, and the self-cultivation collection structure.
@@ -64,8 +52,8 @@ Modules:
   in local research notes (not included in this repository).
 - `LeanAllPapers.FullTexts20261217` — author-supplied full texts:
   Public Boys' Schools sections 4--11 (60 theorems), Legal Risk full text
-  (80), Justice and Algorithms documentation (48), Naval Gazette entry
-  note (32), and Wizard at Thirty (66).  Empirical, legal, normative, and
+  (80), Justice and Algorithms documentation (48), and Naval Gazette entry
+  note (32).  Empirical, legal, normative, and
   historical claims are formalized only as enumerations, arithmetic,
   definitions, conditional implications, identification logic, and
   countermodels.
@@ -76,12 +64,36 @@ Modules:
   relations from geometry, and Euclidean realization/uniqueness up to
   congruence, remain outside this module.
 
-Current size: 785 theorems, 8,094 lines including the root import file.
-(The earlier 213-theorem count was off by one; declaration counting gives
-214 before that expansion and 285 added theorems.  A further 286 theorems
-were added from author-supplied full texts on 2026-12-17.)
+Current size: 636 theorems, 6,224 lines including the root import file.
 `lake build` succeeds with no `sorry`, `admit`, or project-local `axiom`.
 The structural-balance theorem depends only on Lean's standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`).
 
-No `sorry`, `admit`, or project-local `axiom` is used.
+## Verification
+
+```sh
+lake build
+python3 verification/check_counts.py
+```
+
+The count check recounts theorem/lemma declarations and lines from the
+sources, compares them with the size stated above, fails on any
+`sorry`/`admit`/project-local `axiom` in code, and checks that the root
+imports match the module files present.
+
+## License
+
+Texts and documentation are under
+[CC BY 4.0](LICENSE); code (the Lean sources and the check script) is
+under the [MIT License](LICENSE-CODE).
+
+## Tools & Disclosure
+
+| Tool | Used for | Checked by |
+| --- | --- | --- |
+| Muse (Meta) | The Lean formalization, this README, and the count-check script | The author |
+
+[![Built with Muse](https://img.shields.io/badge/Built%20with-Muse-0082FB?style=for-the-badge)](https://muse.ai)
+
+Design decisions, review of content, and final judgement rest with the
+author, Takuya Nemoto. No language model is an author.

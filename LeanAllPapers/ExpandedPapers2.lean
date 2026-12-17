@@ -566,7 +566,7 @@ theorem school_culture_predictions_need_not_be_exclusive :
     ∃ motivation genderNorms : Prop, motivation ∧ genderNorms := by
   exact ⟨True, True, trivial, trivial⟩
 
-/-! ## Legal Risk Management by Domain; justice and algorithms; wizard legend
+/-! ## Legal Risk Management by Domain; justice and algorithms
 
 Sources: public abstract/description and catalogue metadata recorded in the
 workspace notes.  Full texts were not confirmed, so only the stated
@@ -589,10 +589,6 @@ theorem legal_risk_parts_are_separate :
   exact ⟨True, True, True, True, trivial, trivial, trivial, trivial⟩
 
 theorem justice_positions_and_issues_counts : 6 + 5 = 11 ∧ 5 < 6 := by decide
-
-/-- Metadata-level scope for the wizard-legend essay is already formalized
-elsewhere; here only the three readings count is recorded arithmetically. -/
-theorem wizard_legend_readings_count : 3 = 3 := rfl
 
 /-! ## errata-check specification
 
