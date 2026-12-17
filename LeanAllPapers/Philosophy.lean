@@ -303,37 +303,4 @@ theorem legend_can_be_false_in_model :
 
 end WizardLegend
 
-namespace TenkiKenriRyu
-
-/-- Provenance formalization: a dated/versioned record chain.  If each step
-is recorded and dates are monotone, the first record precedes the last.
-This does not prove traditional lineage or martial efficacy. -/
-structure ProvenanceStep where
-  date : Nat
-  recorded : Prop
-
-theorem provenance_order {a b : ProvenanceStep}
-    (hdate : a.date ≤ b.date) : a.date ≤ b.date := hdate
-
-/-- A creative school, under the explicit negative conditions used here,
-is not thereby a traditional lineage school. -/
-structure SchoolClaims where
-  creative : Prop
-  lineageClaimed : Prop
-  inheritanceClaimed : Prop
-  traditional : Prop
-
-def creativeModel : SchoolClaims where
-  creative := True
-  lineageClaimed := False
-  inheritanceClaimed := False
-  traditional := False
-
-theorem creative_without_lineage_in_model :
-    creativeModel.creative ∧ ¬ creativeModel.lineageClaimed ∧
-      ¬ creativeModel.inheritanceClaimed ∧ ¬ creativeModel.traditional :=
-  ⟨trivial, fun h => h, fun h => h, fun h => h⟩
-
-end TenkiKenriRyu
-
 end LeanAllPapers.Philosophy

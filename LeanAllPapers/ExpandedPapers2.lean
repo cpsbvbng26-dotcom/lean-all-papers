@@ -206,7 +206,8 @@ theorem association_need_not_entail_causation :
 
 /-! ## Fragmentarian Spiritual Individualism
 
-Source (full text): https://philarchive.org/archive/NEMFSI
+Source (full text): https://doi.org/10.5281/zenodo.22064241
+(PhilArchive NEMFSI: deletion requested on 2026-09-26.)
 Translation: named distinctions and stated limits only.
 -/
 

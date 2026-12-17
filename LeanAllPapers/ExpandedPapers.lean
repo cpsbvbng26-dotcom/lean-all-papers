@@ -94,7 +94,8 @@ end NobilityExpanded
 
 /-! ## Fragmentarian Spiritual Individualism
 
-Source (abstract): https://philarchive.org/rec/NEMFSI
+Source (abstract): https://doi.org/10.5281/zenodo.22064241
+(PhilArchive NEMFSI: deletion requested on 2026-09-26.)
 Translation: the five domains and six fragments named in the abstract
 are finite enumerations; "neither nostalgic re-institutionalization
 nor nihilistic dissolution" is a pair of negated predicates in a model.
@@ -818,91 +819,5 @@ theorem break_must_fail_a_check_conditional
   hrule h
 
 end SoftwareExpanded
-
-/-! ## Stealth Wizard principles / Tenki Kenri-ryu (workspace notes)
-
-Sources (workspace):
-local research notes (not included in this repository) (nine definitions, ten
-laws, two postulates as stated there),
-local research notes (not included in this repository)
-(dated provenance points and negative conditions as recorded there).
-Translation: counts and conditional forms of the stated laws only.
-These are creative works; no empirical truth is claimed or verified. -/
-namespace CreativeWorksExpanded
-
-theorem nine_definitions_ten_laws : 9 + 10 = 19 ∧ 10 - 9 = 1 := by decide
-
-/-- Law 5 (rule of thumb): the switch can precede the age.  Model:
-switch present, age threshold not yet reached. -/
-theorem switch_can_precede_age_in_model :
-    ∃ switchOccurred ageThresholdReached : Prop,
-      switchOccurred ∧ ¬ ageThresholdReached :=
-  ⟨True, False, trivial, fun h => h⟩
-
-/-- Law 7 (common) and Law 8 (quagmire), conditional forms with the
-laws themselves as premises: becoming implies continuing productive
-action, and becoming implies the brain does not stop.  Premises are
-the stated laws; nothing empirical follows. -/
-theorem law7_law8_conditional
-    {became continuesProductiveAction brainDoesNotStop : Prop}
-    (h7 : became → continuesProductiveAction)
-    (h8 : became → brainDoesNotStop)
-    (h : became) :
-    continuesProductiveAction ∧ brainDoesNotStop :=
-  ⟨h7 h, h8 h⟩
-
-/-- Law 9 (secrecy), conditional form: writing the specifics brings
-harm back (premise as stated), so under a no-harm premise the
-specifics are not written.  Pure contraposition. -/
-theorem law9_contrapositive_conditional
-    {writesSpecifics harmReturns : Prop}
-    (h9 : writesSpecifics → harmReturns)
-    (hnoharm : ¬ harmReturns) : ¬ writesSpecifics :=
-  fun hw => hnoharm (h9 hw)
-
-/-- Postulate 2 (value): a person's value does not depend on being a
-wizard or not, nor on virginity or not.  Model: value present in all
-four combinations of the two booleans. -/
-theorem value_independent_in_model :
-    ∀ wizard virgin : Bool, (fun _ _ => True) wizard virgin := by
-  intro _ _
-  trivial
-
-/-- Tenki Kenri-ryu provenance dates recorded in the workspace note:
-name first appears 2026-09-15; site and naming 2026-12-01; theory
-revision 2026-12-03; participation rules 2026-12-04.  Encoded as
-yyyymmdd naturals; only their order is formalized. -/
-theorem tenki_date_order :
-    20260915 < 20261201 ∧ 20261201 < 20261203 ∧ 20261203 < 20261204 := by
-  decide
-
-/-- Workspace note negative conditions: no lineage, inheritance,
-membership recruitment, fees, licences or teaching; violence not
-recommended; unrelated to and not approved by existing schools.
-Model of the recorded fields only. -/
-structure NegativeConditions where
-  claimsLineage : Prop
-  recruitsMembers : Prop
-  chargesFees : Prop
-  issuesLicences : Prop
-  recommendsViolence : Prop
-  approvedByExistingSchool : Prop
-
-def negativeModel : NegativeConditions where
-  claimsLineage := False
-  recruitsMembers := False
-  chargesFees := False
-  issuesLicences := False
-  recommendsViolence := False
-  approvedByExistingSchool := False
-
-theorem negative_conditions_in_model :
-    ¬ negativeModel.claimsLineage ∧ ¬ negativeModel.recruitsMembers ∧
-      ¬ negativeModel.chargesFees ∧ ¬ negativeModel.issuesLicences ∧
-      ¬ negativeModel.recommendsViolence ∧
-      ¬ negativeModel.approvedByExistingSchool :=
-  ⟨fun h => h, fun h => h, fun h => h, fun h => h, fun h => h, fun h => h⟩
-
-end CreativeWorksExpanded
 
 end LeanAllPapers.ExpandedPapers
