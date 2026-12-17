@@ -81,6 +81,15 @@ sources, compares them with the size stated above, fails on any
 `sorry`/`admit`/project-local `axiom` in code, and checks that the root
 imports match the module files present.
 
+## Other proof tools
+
+On 2026-12-17 the same cores were re-checked with Isabelle/HOL, HOL Light,
+Agda, PVS, ACL2, Mizar, Metamath, F*, SPARK/GNATprove, Frama-C/WP
+(47 of 49 goals proved, 2 Unknown), CBMC, and KLEE. The record, including
+what each tool did not verify, is in
+[verification/formal-methods-2026-12-17.md](verification/formal-methods-2026-12-17.md).
+Each field repository holds a record of the items that concern it.
+
 ## License
 
 Texts and documentation are under
