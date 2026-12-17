@@ -17,17 +17,6 @@ lake build
 
 Modules:
 
-- `LeanAllPapers.StealthWizard` — sign algebra, Law 1/Law 6 core,
-  non-necessity and indistinguishability countermodels, accumulation
-  monotonicity, magic/wizard-act implication, interface classification,
-  Platonic-solid arithmetic, Burnside arithmetic, immunity abstraction.
-- `LeanAllPapers.StealthFull` — the full multi-sorted first-order-style
-  reading of Definition 6 and Laws 1–10 from Book II of the principles,
-  the consistency model M₀, independence models M₁–M₁₀ (each falsifying
-  exactly its own law while satisfying D6 and the other nine), and the
-  observational-indistinguishability models M₀′ and M₀⁻.  The concrete
-  family uses a dormant second person/element in M₀; variants activate
-  them where the independence table adds a person or element.
 - `LeanAllPapers.StructuralBalance` — the general structural balance
   theorem for arbitrary signed graphs (possibly disconnected, infinite,
   or empty; self-loops allowed): all closed walks have positive sign
@@ -37,8 +26,7 @@ Modules:
 - `LeanAllPapers.Philosophy` — Nobility/Celibate Individual,
   Fragmentarian Spiritual Individualism, Imperial Selfhood,
   Machine-mediated Rediscovery, Celibacy/Attachment, Public Boys' Schools,
-  Naming as Self-Experiment, Justice and Algorithms, the wizard legend,
-  and Tenki Kenri-ryu provenance/creative-school distinction.
+  Naming as Self-Experiment, Justice and Algorithms, and the wizard legend.
 - `LeanAllPapers.SocialModels` — Trinity-Infinity contraction core,
   legal-risk domain discipline, Sophaxis overlay rule, Naval Gazette
   provenance distinction, and the self-cultivation collection structure.
@@ -76,12 +64,26 @@ Modules:
   relations from geometry, and Euclidean realization/uniqueness up to
   congruence, remain outside this module.
 
-Current size: 785 theorems, 8,094 lines including the root import file.
-(The earlier 213-theorem count was off by one; declaration counting gives
-214 before that expansion and 285 added theorems.  A further 286 theorems
-were added from author-supplied full texts on 2026-12-17.)
+Current size: 706 theorems, 6,704 lines including the root import file.
+Of these, 83 are closed identities between numerals (for example
+`6 + 3 = 9`), proved by computation; they record arithmetic stated in a
+source and say nothing more.
 `lake build` succeeds with no `sorry`, `admit`, or project-local `axiom`.
 The structural-balance theorem depends only on Lean's standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`).
+`node verification/check.js` checks these numbers against the files, and
+`node verification/check.js --break` checks that each of its rules fails
+when broken.  CI runs `lake build` and both.
 
-No `sorry`, `admit`, or project-local `axiom` is used.
+## Use of language models
+
+The Lean code and the first version of this README were written by a
+language model, Muse (Meta), at the author's request.
+Claude Code (Anthropic) removed two modules and added the licence,
+this section and the checks on 2026-12-17.
+Claude is not an author.
+The author is responsible for everything here.
+
+## Licence
+
+The code is released under the MIT licence (`LICENSE`).
