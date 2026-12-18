@@ -82,7 +82,18 @@ Modules:
   implications from stated premises and countermodels are proved;
   neither side's normative or empirical claims are verified.
 
-Current size: 722 theorems, 7,182 lines including the root import file.
+- `LeanAllPapers.PopulationEthics` — population-ethics rankings and
+  where they reverse (49 theorems): total, average, and critical-level
+  utilitarianism on exact integer populations, the repugnant and
+  sadistic conclusions and mere addition as concrete ranking
+  disagreements, existence bonus, extinction value, and existing vs
+  future weights as explicit parameters, and the separate bridge
+  premises that consent, asymmetry, and non-identity need before a
+  ranking yields permissibility.  Which principle to adopt is a value
+  judgement and is not proved; neither side's normative or empirical
+  claims are verified.
+
+Current size: 771 theorems, 7,700 lines including the root import file.
 `lake build` succeeds with no `sorry`, `admit`, or project-local `axiom`.
 The structural-balance theorem depends only on Lean's standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`).
