@@ -93,7 +93,18 @@ Modules:
   judgement and is not proved; neither side's normative or empirical
   claims are verified.
 
-Current size: 771 theorems, 7,700 lines including the root import file.
+- `LeanAllPapers.Universalization` — universalization audit of the
+  philosophy cores (59 theorems): for celibacy/non-reproduction,
+  fragmentarian individualism, personal imperialism, self-cultivation,
+  justice and algorithms, naming, self-correction, public boys'
+  schools, and machine-mediated rediscovery, the individual claim, its
+  universalization, the consequence that follows, a countermodel, and
+  the bridge premise the stronger consequence needs.  Universalized
+  claims turn out consistent, self-undermining only under an added
+  requirement, or dependent on a value judgement, case by case;
+  neither side's normative or empirical claims are verified.
+
+Current size: 830 theorems, 8,232 lines including the root import file.
 `lake build` succeeds with no `sorry`, `admit`, or project-local `axiom`.
 The structural-balance theorem depends only on Lean's standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`).
