@@ -114,12 +114,26 @@ The structural-balance theorem depends only on Lean's standard axioms
 ```sh
 lake build
 python3 verification/check_counts.py
+python3 verification/check_axioms.py
 ```
 
 The count check recounts theorem/lemma declarations and lines from the
 sources, compares them with the size stated above, fails on any
 `sorry`/`admit`/project-local `axiom` in code, and checks that the root
 imports match the module files present.
+
+The axiom audit (`verification/axiom_audit.lean`, driven by
+`verification/check_axioms.py`) prints the axiom dependencies of
+representative theorems from the main modules and fails if any of them
+depends on an axiom outside Lean's standard set (`propext`,
+`Classical.choice`, `Quot.sound`) — in particular on `sorryAx` or
+`Lean.trustCompiler`.  CI (`.github/workflows/lean.yml`) runs the build,
+the count check, and the axiom audit on every push to `main` and every
+pull request.
+
+Citation metadata is in `CITATION.cff`, `codemeta.json`, and
+`.zenodo.json`; the three files state the same title, author, and
+repository, with code under MIT and texts/documentation under CC BY 4.0.
 
 ## Other proof tools
 
