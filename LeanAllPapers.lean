@@ -8,3 +8,4 @@ import LeanAllPapers.ExpandedPapers2
 import LeanAllPapers.Records
 import LeanAllPapers.BurnsidePlatonic
 import LeanAllPapers.FullTexts20261217
+import LeanAllPapers.Consistency

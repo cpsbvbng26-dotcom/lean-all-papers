@@ -64,7 +64,15 @@ Modules:
   relations from geometry, and Euclidean realization/uniqueness up to
   congruence, remain outside this module.
 
-Current size: 636 theorems, 6,224 lines including the root import file.
+- `LeanAllPapers.Consistency` — generalized consistency and independence
+  cores from a 2026-12-18 theoretical-consistency audit: six independent
+  constraints, a performance-only fee, dual eligibility under a stated
+  no-education-requirement premise, meritocratic evaluation models, an
+  AI-use disclosure tag and vocabulary-separation invariant, and the
+  Sophaxis listing gate characterization (39 theorems).  Only implications
+  from stated definitions/premises and model existence are proved.
+
+Current size: 675 theorems, 6,649 lines including the root import file.
 `lake build` succeeds with no `sorry`, `admit`, or project-local `axiom`.
 The structural-balance theorem depends only on Lean's standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`).
