@@ -72,7 +72,17 @@ Modules:
   Sophaxis listing gate characterization (39 theorems).  Only implications
   from stated definitions/premises and model existence are proved.
 
-Current size: 675 theorems, 6,649 lines including the root import file.
+- `LeanAllPapers.Antinatalism` — neutral logical cores of the main
+  antinatalist arguments and objections (47 theorems): universalization
+  and the self-undermining objection (which needs an explicit
+  continuation/extinction-value bridge to become a contradiction),
+  consent, harm and the existence/non-existence asymmetry (including
+  the magnitude premise the ranking needs), non-identity, and the
+  bridge premises for a duty to reproduce and a duty not to.  Only
+  implications from stated premises and countermodels are proved;
+  neither side's normative or empirical claims are verified.
+
+Current size: 722 theorems, 7,182 lines including the root import file.
 `lake build` succeeds with no `sorry`, `admit`, or project-local `axiom`.
 The structural-balance theorem depends only on Lean's standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`).
