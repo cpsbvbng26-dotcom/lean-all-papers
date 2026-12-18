@@ -127,9 +127,7 @@ The axiom audit (`verification/axiom_audit.lean`, driven by
 representative theorems from the main modules and fails if any of them
 depends on an axiom outside Lean's standard set (`propext`,
 `Classical.choice`, `Quot.sound`) — in particular on `sorryAx` or
-`Lean.trustCompiler`.  CI (`.github/workflows/lean.yml`) runs the build,
-the count check, and the axiom audit on every push to `main` and every
-pull request.
+`Lean.trustCompiler`.
 
 Citation metadata is in `CITATION.cff`, `codemeta.json`, and
 `.zenodo.json`; the three files state the same title, author, and
