@@ -5,7 +5,7 @@
   ライブラリは公式 `metamath/set.mm`（develop、52,319,057 bytes）。
 - 成果物: `core.mm`（冒頭で `$[ set.mm $]` をインクルード）、
   `metamath.log`。
-- 定理数: 12（核11項目＋errataの対偶形1）。set.mmと同ディレクトリに
+- 定理数: 12（errataの対偶形を含む）。set.mmと同ディレクトリに
   置いて `read core.mm` の後、各定理に `verify proof <label>` を実行し、
   全件エラーなし（ログにラベルが列挙される）。
 - 再実行: `metamath` 起動後 `read core.mm`、
