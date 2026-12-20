@@ -1,0 +1,55 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "lean-all-papers",
+  "documentNamespace": "https://github.com/cpsbvbng26-dotcom/lean-all-papers/sbom/f26f8ebc975cb095529af0a7007dfe3ec07cd96129d03e310b1fcc92d2606697",
+  "creationInfo": {
+    "created": "2026-12-21T00:00:00Z",
+    "creators": [
+      "Tool: verification/sbom.py"
+    ]
+  },
+  "packages": [
+    {
+      "name": "lean-all-papers",
+      "SPDXID": "SPDXRef-Package-lean-all-papers",
+      "downloadLocation": "git+https://github.com/cpsbvbng26-dotcom/lean-all-papers",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT AND CC-BY-4.0",
+      "licenseDeclared": "MIT AND CC-BY-4.0",
+      "copyrightText": "Copyright (c) 2026 Takuya Nemoto",
+      "comment": "Code (Lean sources and scripts) under MIT; texts and documentation under CC BY 4.0."
+    },
+    {
+      "name": "lean4",
+      "SPDXID": "SPDXRef-Package-lean4",
+      "versionInfo": "4.15.0",
+      "downloadLocation": "https://github.com/leanprover/lean4/releases/tag/v4.15.0",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:github/leanprover/lean4@v4.15.0"
+        }
+      ],
+      "comment": "Toolchain named in lean-toolchain; used to build, not shipped."
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-lean-all-papers"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-lean4",
+      "relationshipType": "BUILD_TOOL_OF",
+      "relatedSpdxElement": "SPDXRef-Package-lean-all-papers"
+    }
+  ]
+}

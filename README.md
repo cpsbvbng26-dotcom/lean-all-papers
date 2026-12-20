@@ -104,7 +104,7 @@ Modules:
   requirement, or dependent on a value judgement, case by case;
   neither side's normative or empirical claims are verified.
 
-Current size: 830 theorems, 8,232 lines including the root import file.
+Current size: 829 theorems, 8,232 lines including the root import file.
 `lake build` succeeds with no `sorry`, `admit`, or project-local `axiom`.
 The structural-balance theorem depends only on Lean's standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`).
@@ -115,23 +115,53 @@ The structural-balance theorem depends only on Lean's standard axioms
 lake build
 python3 verification/check_counts.py
 python3 verification/check_axioms.py
+python3 verification/sbom.py --check
 ```
 
-The count check recounts theorem/lemma declarations and lines from the
-sources, compares them with the size stated above, fails on any
-`sorry`/`admit`/project-local `axiom` in code, and checks that the root
-imports match the module files present.
+CI (`.github/workflows/verify.yml`) runs all four on every push and pull
+request, with elan 4.5.0 and Lean 4.15.0 fetched at fixed versions and
+SHA-256.
+
+The count check recounts theorem/lemma declarations in code (comments are
+removed first) and lines, compares them with the size stated above, fails
+on any `sorry`/`admit`/project-local `axiom` in code, and checks that the
+root imports match the module files present.  Until 2026-12-21 it also
+counted a comment line in `ExpandedPapers.lean` that begins with
+"theorem", and the README said 830; the code has 829.
 
 The axiom audit (`verification/axiom_audit.lean`, driven by
 `verification/check_axioms.py`) prints the axiom dependencies of
 representative theorems from the main modules and fails if any of them
 depends on an axiom outside Lean's standard set (`propext`,
-`Classical.choice`, `Quot.sound`) — in particular on `sorryAx` or
+`Classical.choice`, `Quot.sound`), in particular on `sorryAx` or
 `Lean.trustCompiler`.
+
+`sbom.spdx.json` is an SPDX 2.3 software bill of materials, written by
+`verification/sbom.py` from `lean-toolchain`, `lake-manifest.json` and
+`lakefile.lean`.  The build has no Lake dependencies; the SBOM names this
+project and the Lean toolchain.
+
+OpenSSF Scorecard runs weekly and on pushes to main
+(`.github/workflows/scorecard.yml`).  Its results stay in the run as a
+SARIF artifact; they are not sent to the OpenSSF API.
 
 Citation metadata is in `CITATION.cff`, `codemeta.json`, and
 `.zenodo.json`; the three files state the same title, author, and
 repository, with code under MIT and texts/documentation under CC BY 4.0.
+
+## What is verified, and what is not
+
+Verified by Lean: that each conclusion follows from the stated
+definitions and premises, that each countermodel exists, and that stated
+enumerations, arithmetic and specification rules are consistent.
+
+Not verified: whether any premise or claim of a paper is true, whether a
+normative position is right, whether a historical or legal statement is
+correct, and whether any software implementation is correct.  The
+translation of a paper into definitions and premises is a choice made
+here; another translation could give other results.  Nothing here has
+been peer reviewed, and no registry, index or proof-checking service
+that lists this work reviews it.
 
 ## Other proof tools
 
@@ -152,9 +182,8 @@ under the [MIT License](LICENSE-CODE).
 
 | Tool | Used for | Checked by |
 | --- | --- | --- |
-| Muse (Meta) | The Lean formalization, this README, and the count-check script | The author |
-
-[![Built with Muse](https://img.shields.io/badge/Built%20with-Muse-0082FB?style=for-the-badge)](https://muse.ai)
+| Muse (Meta) | The Lean formalization, this README, the count check and the axiom audit | The author |
+| Claude Code (Anthropic) | The fix to the count check, the CI workflow, the SBOM and the section on what is verified (2026-12-21) | The author |
 
 Design decisions, review of content, and final judgement rest with the
 author, Takuya Nemoto. No language model is an author.
