@@ -49,8 +49,27 @@ def strip_comments(text: str) -> str:
     return "".join(out)
 
 
+def count_declarations(code: str) -> int:
+    return sum(1 for line in code.splitlines() if DECL.match(line))
+
+
+def self_test() -> list:
+    """Each rule must fail when broken."""
+    problems = []
+    sample = "/-- A doc comment.\ntheorem inside a comment is not counted -/\ntheorem real : True := trivial\n-- theorem in a line comment\n"
+    if count_declarations(strip_comments(sample)) != 1:
+        problems.append("self-test: a comment line beginning with 'theorem' was counted")
+    if not FORBIDDEN.search(strip_comments("example : False := sorry")):
+        problems.append("self-test: sorry in code was not found")
+    if FORBIDDEN.search(strip_comments("-- sorry in a comment")):
+        problems.append("self-test: sorry in a comment was flagged")
+    if not AXIOM_DECL.search(strip_comments("axiom bad : False")):
+        problems.append("self-test: an axiom declaration was not found")
+    return problems
+
+
 def main() -> int:
-    errors = []
+    errors = self_test()
     root_file = ROOT / "LeanAllPapers.lean"
     modules = sorted((ROOT / "LeanAllPapers").glob("*.lean"))
     files = [root_file] + modules
@@ -60,8 +79,11 @@ def main() -> int:
     for f in files:
         text = f.read_text(encoding="utf-8")
         lines += len(text.splitlines())
-        theorems += sum(1 for line in text.splitlines() if DECL.match(line))
         code = strip_comments(text)
+        # Count declarations in code only. A comment line that begins with
+        # "theorem" (ExpandedPapers.lean had one) is not a declaration;
+        # counting the raw text gave 830 where the code has 829.
+        theorems += count_declarations(code)
         for m in FORBIDDEN.finditer(code):
             errors.append(f"{f.relative_to(ROOT)}: forbidden token {m.group(0)!r} in code")
         if AXIOM_DECL.search(code):
