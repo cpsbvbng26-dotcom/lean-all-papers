@@ -203,6 +203,13 @@ what each tool did not verify, is in
 [verification/formal-methods-2026-12-17.md](verification/formal-methods-2026-12-17.md).
 Each field repository holds a record of the items that concern it.
 
+## Archive
+
+Software Heritage archived this repository on 2026-12-23 at 02:53 UTC, at the operator's request (Save code now): snapshot
+`swh:1:snp:0f52e5311353f23720933a49ccf9831005cb71a6`, with `main` at
+`swh:1:rev:6f381f8d930371a17b0f03a1a782f3bd452c88e4`. Later commits are not in this snapshot.
+The archive preserves the code; it is not a review and not an index.
+
 ## License
 
 Texts and documentation are under
