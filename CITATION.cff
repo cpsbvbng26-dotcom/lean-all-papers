@@ -8,6 +8,10 @@ authors:
     given-names: Takuya
     orcid: "https://orcid.org/0009-0000-1406-0547"
 repository-code: "https://github.com/cpsbvbng26-dotcom/lean-all-papers"
+identifiers:
+  - type: swh
+    value: "swh:1:snp:0f52e5311353f23720933a49ccf9831005cb71a6"
+    description: "Software Heritage snapshot, 2026-12-23"
 license: MIT
 keywords:
   - Lean 4
