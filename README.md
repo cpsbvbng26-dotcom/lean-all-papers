@@ -163,6 +163,37 @@ here; another translation could give other results.  Nothing here has
 been peer reviewed, and no registry, index or proof-checking service
 that lists this work reviews it.
 
+## Lean Pool
+
+The structural-balance part of this repository was imported into Lean Pool
+(`LeanPool/lean-pool`), a collection of Lean 4 formalizations kept outside
+Mathlib, as the project "Structural balance of signed graphs" under
+`LeanPool/SignedGraphBalance/`.  The operator proposed it in issue #1426 of
+that repository, opened on 2026-12-19.  The import was merged in pull
+request #1489 on 2026-12-22 at 16:57 UTC (2026-12-23, Japan time), and the
+issue was closed as completed at the same time.
+
+The project's `formalization.yaml` names this repository at commit
+`078b8df` as the source it adapts.  Its main results are
+`SignedGraphBalance.balancedIffPartition`,
+`SignedGraphBalance.simpleCycleBalanced_and_selfLoopPos_iff_partition` and
+`SignedGraphBalance.isBalancedPartition_iff_exists_componentwise_flip`.  It
+records no `sorry`; the statement file `Challenge.lean` holds one by design.
+It repeats this repository's disclosure: Muse (Meta) wrote the Lean
+formalization, and Takuya Nemoto designed and reviewed it.
+
+Lean Pool builds the project with its own toolchain (Lean 4.36.0) on
+Mathlib; this repository stays on Lean 4.15.0 without Mathlib.  Inside Lean
+Pool the files are distributed under the Apache License 2.0, and
+`LeanPool/SignedGraphBalance.lean` keeps the MIT notice of this repository.
+The status field says "Lean Pool: verified".  That is the label of Lean
+Pool's own automated checks, not a peer review.
+
+On 2026-12-23, at about 00:10 UTC, the project's page in the Lean Pool API
+documentation returned 404, and the declaration index had none of its
+declarations.  Lean Pool's daily documentation build had not run since the
+merge.  Whether those pages appear later is not recorded here.
+
 ## Other proof tools
 
 On 2026-12-17 the same cores were re-checked with Isabelle/HOL, HOL Light,
