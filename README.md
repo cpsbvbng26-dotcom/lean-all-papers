@@ -213,6 +213,26 @@ what each tool did not verify, is in
 [verification/formal-methods-2026-12-17.md](verification/formal-methods-2026-12-17.md).
 Each field repository holds a record of the items that concern it.
 
+## Isabelle port for the Archive of Formal Proofs
+
+The structural-balance part was ported to Isabelle/HOL as the session
+`Signed_Graph_Balance`, aimed at the Archive of Formal Proofs (AFP).  The
+session is kept locally by Muse (Meta) and is not in this repository or
+any other.  The Isabelle version was rewritten with a language model, and
+its document says so.  Its three main theorems were compared one by one
+with the Lean statements, down to the definitions.  One auxiliary
+counterexample is stated for a concrete graph over the unit type, because
+Isabelle cannot quantify over types inside a formula.  The document
+notes this difference from the Lean version.
+
+As reported by Muse on 2027-01-02, `isabelle build` with Isabelle2026
+finished with return code 0.  The official linter reported no errors,
+and every check in its `afp_mandatory` category passed.  Two advisory
+`complex_method` warnings remain.  The session is licensed BSD 2-clause,
+as the AFP asks, and keeps this repository's MIT licence in a separate
+file, `LICENSE-MIT`.  It has not been submitted to the AFP.  Claude Code
+cannot reach the session, and has not built or read it.
+
 ## Archive
 
 Software Heritage archived this repository on 2026-12-23 at 02:53 UTC, at the operator's request (Save code now): snapshot
