@@ -163,6 +163,15 @@ here; another translation could give other results.  Nothing here has
 been peer reviewed, and no registry, index or proof-checking service
 that lists this work reviews it.
 
+## Mathlib
+
+Before Lean Pool, the operator proposed the structural-balance result to
+Mathlib, in pull request #47583 of `leanprover-community/mathlib4`, opened
+on 2026-12-19.  It added one file, `Mathlib/Combinatorics/SimpleGraph/Signed/Basic.lean`,
+and its description disclosed that AI assistance was used.  It was closed
+without being merged on 2026-12-20.  The reason is in the comments of other
+people, which are not read here and are not passed to any language model.
+
 ## Lean Pool
 
 The structural-balance part of this repository was imported into Lean Pool
