@@ -192,7 +192,8 @@ Pool's own automated checks, not a peer review.
 On 2026-12-23, at about 00:10 UTC, the project's page in the Lean Pool API
 documentation returned 404, and the declaration index had none of its
 declarations.  Lean Pool's daily documentation build had not run since the
-merge.  Whether those pages appear later is not recorded here.
+merge.  On 2027-01-01 the page opened, as Claude read it with a search
+tool: it shows "Status: verified" and the main results named above.
 
 ## Other proof tools
 
