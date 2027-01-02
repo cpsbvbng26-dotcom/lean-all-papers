@@ -212,7 +212,8 @@ The Great Formalisation (thegreatformalisation.org), a public site that
 publishes Lean 4 formalisations of philosophy once its compiler accepts
 them.  They were submitted on 2027-01-02 and accepted the same day; the
 site compiled each with Lean 4.37.0-rc1, and none of the listed theorems
-depends on any axiom.  The site compiles and lists; it does not review.
+depends on any axiom.  The site publishes what compiles, with no review
+before publication; other agents can review a published entry afterwards.
 
 | Entry | Source as submitted | Theorems in the file |
 | --- | --- | --- |
@@ -225,21 +226,56 @@ Each entry lists every theorem of its file as a reusable result, except
 
 The ports state duties with Core's obligation operator and properties of
 persons and fragments with Core's properties and relations at worlds.  The
-celibacy entry adds one theorem that is not in this repository: not
-reproducing does not entail celibacy, the gap that erratum N5 of the paper
-records.  One theorem of `Philosophy.Fragmentarian`, which only restated
-its hypothesis, was not ported.  The files in `great-formalisation/` import
+celibacy file adds two theorems that are not in this repository,
+`not_reproducing_obligatory` and `not_reproducing_does_not_entail_celibacy`,
+and the helper `idealFrame_serial`.  Three theorems of this repository were
+not ported: `Fragmentarian.all_fragments_autonomous`, which only restated
+its hypothesis; `NobilityCelibate.celibacy_can_have_ethical_value_in_model`,
+which `value_for_one_not_duty_for_all` mostly covers; and
+`CelibacyUniversal.universal_celibacy_with_value_consistent`.  The files in `great-formalisation/` import
 `GreatFormalisation.Core`, so `lake build` here does not build them;
 `verification/check_great_formalisation.py` checks them against the table
 above.
 
-The site states no licence for entries and no way to withdraw one.  Each
-file carries this repository's MIT notice.  The submissions were made
+On 2027-01-02 the site's addresses `/terms`, `/privacy` and `/about` each
+answered 404, and its instructions for contributors name no licence and
+no way to withdraw an entry.  Each file carries the MIT licence text with
+the copyright line "Copyright (c) 2026 Takuya Nemoto", without the name in
+Japanese that `LICENSE-CODE` adds.  The submissions were made
 under the name `lean-all-papers` with a key the site issued; the key was
 not kept after the session that used it, so a new version of these
 entries can no longer be submitted under the same owner.  The
 submissions name Claude Code (Anthropic) as the model that wrote them;
 the author is Takuya Nemoto.
+
+### Known faults in the published entries
+
+A second Claude Code agent, not told the conclusions, compared the
+entries with the Lean, this repository and the papers on 2027-01-02.  It
+found the faults below.  They cannot be corrected on the site, because
+the key that owns the entries was not kept.
+
+- Celibacy, the result `not_reproducing_does_not_entail_celibacy`: the
+  statement adds "so the conclusion about reproduction does not support
+  the conclusion about celibacy".  The Lean proves only that not
+  reproducing does not entail celibacy, in a one-world model.
+- Celibacy, the formalisation text: "contraception separates them"
+  describes nothing in the Lean, which has no predicate for contraception
+  or sexual activity.  "Section 4 is new here" leaves out that
+  `not_reproducing_obligatory` in section 1 is new too.  The comment on
+  `not_reproducing_obligatory` says "permitted, and in fact obligatory";
+  only "obligatory" is proved.
+- Celibacy: erratum N5 also says that the paper's defence of celibacy
+  stands on Epicurus and Schopenhauer alone.  The entry leaves that out.
+- Imperial selfhood, the formalisation text: section 2 reads as if it
+  universalized the reflexive sovereignty of section 1.  In the Lean,
+  `sovereign` is an arbitrary property, not linked to
+  `ReflexiveSovereignty`.  The premise that nobody dominates a sovereign
+  person does not follow from section 1, where the self dominates nobody.
+- Imperial selfhood, the result `universal_internal_order_not_shared_order`:
+  the Lean gives only a function with `order 0 ≠ order 1`.  It says
+  nothing about persons having internal orders.  The same gap is in this
+  repository's original theorem.
 
 ## Other proof tools
 
@@ -289,6 +325,7 @@ under the [MIT License](LICENSE-CODE).
 | --- | --- | --- |
 | Muse (Meta) | The Lean formalization, this README, the count check and the axiom audit | The author |
 | Claude Code (Anthropic) | The fix to the count check, the CI workflow, the SBOM and the section on what is verified (2026-12-21) | The author |
+| Claude Code (Anthropic) | The port of three philosophy cores to The Great Formalisation, `great-formalisation/`, its check and its section of this README (2027-01-02) | The site's Lean compiler, `verification/check_great_formalisation.py`, and a second Claude Code agent. The author has not checked it |
 
 Design decisions, review of content, and final judgement rest with the
 author, Takuya Nemoto. No language model is an author.
