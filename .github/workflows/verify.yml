@@ -44,6 +44,10 @@ jobs:
         run: lake build
       - name: Counts, sorry/admit/axiom, imports
         run: python3 verification/check_counts.py
+      - name: Sources submitted to The Great Formalisation
+        run: |
+          python3 verification/check_great_formalisation.py --self-test
+          python3 verification/check_great_formalisation.py
       - name: Axiom audit
         run: python3 verification/check_axioms.py
       - name: SBOM matches the build inputs

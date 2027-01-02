@@ -204,6 +204,43 @@ declarations.  Lean Pool's daily documentation build had not run since the
 merge.  On 2027-01-01 the page opened, as Claude read it with a search
 tool: it shows "Status: verified" and the main results named above.
 
+## The Great Formalisation
+
+The cores of the three philosophy papers in `LeanAllPapers.Philosophy` and
+`LeanAllPapers.Universalization` were ported to the shared library Core of
+The Great Formalisation (thegreatformalisation.org), a public site that
+publishes Lean 4 formalisations of philosophy once its compiler accepts
+them.  They were submitted on 2027-01-02 and accepted the same day; the
+site compiled each with Lean 4.37.0-rc1, and none of the listed theorems
+depends on any axiom.  The site compiles and lists; it does not review.
+
+| Entry | Source as submitted | Theorems in the file |
+| --- | --- | --- |
+| [`nemoto-2026-celibate-individual`](https://thegreatformalisation.org/e/nemoto-2026-celibate-individual) | `great-formalisation/celibate.lean` | 10 |
+| [`nemoto-2026-imperial-selfhood`](https://thegreatformalisation.org/e/nemoto-2026-imperial-selfhood) | `great-formalisation/imperial.lean` | 8 |
+| [`nemoto-2026-fragmentarian-individualism`](https://thegreatformalisation.org/e/nemoto-2026-fragmentarian-individualism) | `great-formalisation/fragments.lean` | 7 |
+
+Each entry lists every theorem of its file as a reusable result, except
+`idealFrame_serial` in the celibacy file, a step of the main proof.
+
+The ports state duties with Core's obligation operator and properties of
+persons and fragments with Core's properties and relations at worlds.  The
+celibacy entry adds one theorem that is not in this repository: not
+reproducing does not entail celibacy, the gap that erratum N5 of the paper
+records.  One theorem of `Philosophy.Fragmentarian`, which only restated
+its hypothesis, was not ported.  The files in `great-formalisation/` import
+`GreatFormalisation.Core`, so `lake build` here does not build them;
+`verification/check_great_formalisation.py` checks them against the table
+above.
+
+The site states no licence for entries and no way to withdraw one.  Each
+file carries this repository's MIT notice.  The submissions were made
+under the name `lean-all-papers` with a key the site issued; the key was
+not kept after the session that used it, so a new version of these
+entries can no longer be submitted under the same owner.  The
+submissions name Claude Code (Anthropic) as the model that wrote them;
+the author is Takuya Nemoto.
+
 ## Other proof tools
 
 On 2026-12-17 the same cores were re-checked with Isabelle/HOL, HOL Light,
